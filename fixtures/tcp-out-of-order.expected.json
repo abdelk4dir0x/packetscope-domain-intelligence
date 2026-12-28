@@ -1,0 +1,41 @@
+{
+  "scenarioId": "tcp-out-of-order",
+  "category": "F2",
+  "description": "Out-of-order HTTP segments reassemble into one readable request.",
+  "captureFile": "tcp-out-of-order.pcap",
+  "expectedFile": "tcp-out-of-order.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "ooo.example",
+      "ip": "1.2.4.2",
+      "evidenceSourceType": "HTTP_HOST",
+      "confidenceClasses": [
+        "Direct_Observation"
+      ]
+    }
+  ],
+  "findings": [
+    "rare-first-seen-domain",
+    "no-preceding-dns"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "httpCount": 1,
+    "httpIncludes": [
+      {
+        "version": "HTTP11",
+        "hostValue": "ooo.example",
+        "parseStatus": "Complete"
+      }
+    ],
+    "mappingCount": 1,
+    "flowCount": 1
+  }
+}

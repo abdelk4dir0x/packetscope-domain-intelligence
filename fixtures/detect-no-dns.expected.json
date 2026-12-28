@@ -1,0 +1,28 @@
+{
+  "scenarioId": "detect-no-dns",
+  "category": "F5",
+  "description": "An external connection without a prior DNS answer raises no-preceding-dns.",
+  "captureFile": "detect-no-dns.pcap",
+  "expectedFile": "detect-no-dns.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [],
+  "findings": [
+    "no-preceding-dns"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "attributions": [
+      {
+        "domain": null,
+        "evidenceSourceType": null,
+        "confidenceClass": "Unverified"
+      }
+    ]
+  }
+}

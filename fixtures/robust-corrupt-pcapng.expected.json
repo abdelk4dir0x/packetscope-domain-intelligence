@@ -1,0 +1,26 @@
+{
+  "scenarioId": "robust-corrupt-pcapng",
+  "category": "F6",
+  "description": "A corrupted PCAPNG block trailer yields Malformed without throwing.",
+  "captureFile": "robust-corrupt-pcapng.pcapng",
+  "expectedFile": "robust-corrupt-pcapng.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [],
+  "findings": [],
+  "findingExcludes": [],
+  "parseErrors": [
+    "Malformed"
+  ],
+  "parseErrorExcludes": [],
+  "expected": {
+    "packetCount": 0,
+    "parseErrorCodes": [
+      "Malformed",
+      "Truncated"
+    ]
+  }
+}

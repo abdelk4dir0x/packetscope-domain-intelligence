@@ -1,0 +1,31 @@
+{
+  "scenarioId": "correlation-unverified",
+  "category": "F4",
+  "description": "A flow without DNS, TLS or HTTP evidence is Unverified with a reason.",
+  "captureFile": "correlation-unverified.pcap",
+  "expectedFile": "correlation-unverified.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [],
+  "findings": [
+    "no-preceding-dns"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "mappingCount": 0,
+    "attributions": [
+      {
+        "domain": null,
+        "evidenceSourceType": null,
+        "confidenceClass": "Unverified",
+        "unknownReason": "no SNI",
+        "ipAddress": "1.2.6.6"
+      }
+    ]
+  }
+}

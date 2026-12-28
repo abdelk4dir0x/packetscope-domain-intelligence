@@ -1,0 +1,23 @@
+{
+  "scenarioId": "detect-tunnel",
+  "category": "F5",
+  "description": "Ten or more long, distinct TXT subdomain queries raise dns-tunneling-indicator.",
+  "captureFile": "detect-tunnel.pcap",
+  "expectedFile": "detect-tunnel.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [],
+  "findings": [
+    "dns-tunneling-indicator"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "dnsCount": 12,
+    "mappingCount": 0
+  }
+}

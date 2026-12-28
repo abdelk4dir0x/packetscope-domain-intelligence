@@ -1,0 +1,65 @@
+{
+  "scenarioId": "correlation-conflicting-host",
+  "category": "F4",
+  "description": "TLS SNI and HTTP Host on one flow yield two direct attributions and a mismatch indicator.",
+  "captureFile": "correlation-conflicting-host.pcap",
+  "expectedFile": "correlation-conflicting-host.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "conflict-host.example",
+      "ip": "1.2.6.8",
+      "evidenceSourceType": "HTTP_HOST",
+      "confidenceClasses": [
+        "Direct_Observation"
+      ]
+    },
+    {
+      "domain": "conflict.example",
+      "ip": "1.2.6.8",
+      "evidenceSourceType": "TLS_SNI",
+      "confidenceClasses": [
+        "Direct_Observation"
+      ]
+    }
+  ],
+  "findings": [
+    "sni-http-host-mismatch",
+    "no-preceding-dns"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "tlsCount": 1,
+    "httpCount": 1,
+    "httpIncludes": [
+      {
+        "version": "HTTP11",
+        "hostValue": "conflict-host.example"
+      }
+    ],
+    "notesInclude": [
+      {
+        "text": "HTTP/2 over TLS, :authority not available without key log"
+      }
+    ],
+    "attributionCount": 2,
+    "attributionIncludes": [
+      {
+        "domain": "conflict.example",
+        "evidenceSourceType": "TLS_SNI",
+        "confidenceClass": "Direct_Observation"
+      },
+      {
+        "domain": "conflict-host.example",
+        "evidenceSourceType": "HTTP_HOST",
+        "confidenceClass": "Direct_Observation"
+      }
+    ]
+  }
+}

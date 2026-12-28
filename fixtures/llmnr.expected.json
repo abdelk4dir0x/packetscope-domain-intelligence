@@ -1,0 +1,46 @@
+{
+  "scenarioId": "llmnr",
+  "category": "F1",
+  "description": "LLMNR on 224.0.0.252:5355 is identified as DnsSourceType LLMNR.",
+  "captureFile": "llmnr.pcap",
+  "expectedFile": "llmnr.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "fileserver",
+      "ip": "10.0.0.60",
+      "evidenceSourceType": "DNS_A",
+      "confidenceClasses": []
+    }
+  ],
+  "findings": [],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "packetCount": 2,
+    "dnsCount": 1,
+    "dnsIncludes": [
+      {
+        "queryName": "fileserver",
+        "sourceType": "LLMNR",
+        "queryType": 1,
+        "responseCode": "NOERROR",
+        "answerRecords": [
+          {
+            "rrType": "A",
+            "rdata": "10.0.0.60",
+            "ttl": 60
+          }
+        ],
+        "unanswered": false,
+        "unsolicited": false
+      }
+    ],
+    "mappingCount": 1
+  }
+}

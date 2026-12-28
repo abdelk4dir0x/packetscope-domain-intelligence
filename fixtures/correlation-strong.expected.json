@@ -1,0 +1,41 @@
+{
+  "scenarioId": "correlation-strong",
+  "category": "F4",
+  "description": "Same-host DNS inside the effectiveTTL window is Strong_Correlation.",
+  "captureFile": "correlation-strong.pcap",
+  "expectedFile": "correlation-strong.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "strong.example",
+      "ip": "1.2.6.3",
+      "evidenceSourceType": "DNS_A",
+      "confidenceClasses": [
+        "Strong_Correlation"
+      ]
+    }
+  ],
+  "findings": [
+    "rare-first-seen-domain"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "attributionCount": 2,
+    "attributionIncludes": [
+      {
+        "domain": "strong.example",
+        "evidenceSourceType": "DNS_A",
+        "confidenceClass": "Strong_Correlation",
+        "ttlWindowValid": true,
+        "directHostEvidence": false,
+        "internalHost": "10.0.0.5"
+      }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "scenarioId": "correlation-shared-ip",
+  "category": "F4",
+  "description": "Two domains resolving to one IP produce two side-by-side Strong candidates and no graph edge.",
+  "captureFile": "correlation-shared-ip.pcap",
+  "expectedFile": "correlation-shared-ip.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "shared-a.example",
+      "ip": "1.2.6.7",
+      "evidenceSourceType": "DNS_A",
+      "confidenceClasses": [
+        "Strong_Correlation"
+      ]
+    },
+    {
+      "domain": "shared-b.example",
+      "ip": "1.2.6.7",
+      "evidenceSourceType": "DNS_A",
+      "confidenceClasses": [
+        "Strong_Correlation"
+      ]
+    }
+  ],
+  "findings": [
+    "rare-first-seen-domain"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "mappingCount": 2,
+    "attributionCount": 3,
+    "attributionIncludes": [
+      {
+        "domain": "shared-a.example",
+        "evidenceSourceType": "DNS_A",
+        "confidenceClass": "Strong_Correlation"
+      },
+      {
+        "domain": "shared-b.example",
+        "evidenceSourceType": "DNS_A",
+        "confidenceClass": "Strong_Correlation"
+      }
+    ],
+    "app": {
+      "graph": {
+        "edgeCount": 0,
+        "falseSharedEdge": false
+      }
+    }
+  }
+}

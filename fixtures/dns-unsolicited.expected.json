@@ -1,0 +1,56 @@
+{
+  "scenarioId": "dns-unsolicited",
+  "category": "F1",
+  "description": "A response without a captured query is marked unsolicited and still yields a mapping.",
+  "captureFile": "dns-unsolicited.pcap",
+  "expectedFile": "dns-unsolicited.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "unsolicited.example",
+      "ip": "1.2.3.6",
+      "evidenceSourceType": "DNS_A",
+      "confidenceClasses": []
+    }
+  ],
+  "findings": [
+    "rare-first-seen-domain"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "packetCount": 1,
+    "dnsCount": 1,
+    "dnsIncludes": [
+      {
+        "queryName": "unsolicited.example",
+        "sourceType": "DNS",
+        "queryType": 1,
+        "responseCode": "NOERROR",
+        "answerRecords": [
+          {
+            "rrType": "A",
+            "rdata": "1.2.3.6",
+            "ttl": 60
+          }
+        ],
+        "unanswered": false,
+        "unsolicited": true
+      }
+    ],
+    "mappingCount": 1,
+    "mappingIncludes": [
+      {
+        "domain": "unsolicited.example",
+        "ip": "1.2.3.6",
+        "evidenceSourceType": "DNS_A",
+        "ttl": 60
+      }
+    ]
+  }
+}

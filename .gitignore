@@ -1,0 +1,16 @@
+# Runtime / generated output
+node_modules/
+artifacts/
+coverage/
+*.log
+*.tmp
+
+# Editor and OS noise
+.DS_Store
+Thumbs.db
+*.swp
+
+# Local settings and secrets (never commit key logs)
+.packetscope/
+*.keylog
+*nss*key*.txt

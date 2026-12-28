@@ -1,0 +1,40 @@
+{
+  "scenarioId": "tls-no-sni",
+  "category": "F3",
+  "description": "A ClientHello without SNI yields SNI Absent and no domain mapping.",
+  "captureFile": "tls-no-sni.pcap",
+  "expectedFile": "tls-no-sni.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [],
+  "findings": [
+    "no-preceding-dns"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "tlsCount": 1,
+    "tlsIncludes": [
+      {
+        "sniKind": "Absent",
+        "alpnValues": [
+          "http/1.1"
+        ],
+        "parseStatus": "Complete"
+      }
+    ],
+    "mappingCount": 0,
+    "attributions": [
+      {
+        "domain": null,
+        "evidenceSourceType": null,
+        "confidenceClass": "Unverified",
+        "unknownReason": "no SNI"
+      }
+    ]
+  }
+}

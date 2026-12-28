@@ -1,0 +1,57 @@
+{
+  "scenarioId": "dns-tcp-multisegment",
+  "category": "F1",
+  "description": "Out-of-order TCP segments carrying length-prefixed DNS are reassembled before extraction.",
+  "captureFile": "dns-tcp-multisegment.pcap",
+  "expectedFile": "dns-tcp-multisegment.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "tcp-dns.example",
+      "ip": "1.2.3.7",
+      "evidenceSourceType": "DNS_A",
+      "confidenceClasses": []
+    }
+  ],
+  "findings": [
+    "rare-first-seen-domain"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "dnsCount": 1,
+    "dnsIncludes": [
+      {
+        "queryName": "tcp-dns.example",
+        "sourceType": "DNS",
+        "queryType": 1,
+        "responseCode": "NOERROR",
+        "answerRecords": [
+          {
+            "rrType": "A",
+            "rdata": "1.2.3.7",
+            "ttl": 60
+          }
+        ],
+        "unanswered": false,
+        "unsolicited": false
+      }
+    ],
+    "mappingCount": 1,
+    "flowCount": 1,
+    "flows": [
+      {
+        "srcIp": "10.0.0.5",
+        "srcPort": 40000,
+        "dstIp": "8.8.8.8",
+        "dstPort": 53,
+        "protocol": "TCP"
+      }
+    ]
+  }
+}

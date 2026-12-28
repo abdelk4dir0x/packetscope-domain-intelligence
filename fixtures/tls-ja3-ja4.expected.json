@@ -1,0 +1,39 @@
+{
+  "scenarioId": "tls-ja3-ja4",
+  "category": "F3",
+  "description": "The deterministic ClientHello has known JA3 and JA4 values.",
+  "captureFile": "tls-ja3-ja4.pcap",
+  "expectedFile": "tls-ja3-ja4.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "ja.example",
+      "ip": "1.2.5.5",
+      "evidenceSourceType": "TLS_SNI",
+      "confidenceClasses": [
+        "Direct_Observation"
+      ]
+    }
+  ],
+  "findings": [
+    "rare-first-seen-domain",
+    "no-preceding-dns"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "tlsIncludes": [
+      {
+        "sniName": "ja.example",
+        "ja3Hash": "16b014db1befd979a7d592fba56427d3",
+        "ja4Hash": "t13d0504h2_ea87f25c12e8_c82f5048b7e4",
+        "parseStatus": "Complete"
+      }
+    ]
+  }
+}

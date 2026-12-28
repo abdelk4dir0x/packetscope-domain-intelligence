@@ -1,0 +1,25 @@
+{
+  "scenarioId": "robust-empty",
+  "category": "F6",
+  "description": "A zero-byte capture yields the Truncated empty-file error.",
+  "captureFile": "robust-empty.pcap",
+  "expectedFile": "robust-empty.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [],
+  "findings": [],
+  "findingExcludes": [],
+  "parseErrors": [
+    "Truncated"
+  ],
+  "parseErrorExcludes": [],
+  "expected": {
+    "packetCount": 0,
+    "parseErrorCodes": [
+      "Truncated"
+    ]
+  }
+}

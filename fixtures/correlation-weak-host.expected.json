@@ -1,0 +1,40 @@
+{
+  "scenarioId": "correlation-weak-host",
+  "category": "F4",
+  "description": "DNS from a different internal host is Weak_Correlation.",
+  "captureFile": "correlation-weak-host.pcap",
+  "expectedFile": "correlation-weak-host.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "weak-host.example",
+      "ip": "1.2.6.4",
+      "evidenceSourceType": "DNS_A",
+      "confidenceClasses": [
+        "Weak_Correlation"
+      ]
+    }
+  ],
+  "findings": [
+    "rare-first-seen-domain"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "attributionCount": 2,
+    "attributionIncludes": [
+      {
+        "domain": "weak-host.example",
+        "evidenceSourceType": "DNS_A",
+        "confidenceClass": "Weak_Correlation",
+        "ttlWindowValid": true,
+        "internalHost": "10.0.0.5"
+      }
+    ]
+  }
+}

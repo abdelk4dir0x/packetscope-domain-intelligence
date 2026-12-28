@@ -1,0 +1,54 @@
+{
+  "scenarioId": "app-three-click",
+  "category": "F7",
+  "description": "Dashboard → investigation → packets is reachable in at most three clicks.",
+  "captureFile": "app-three-click.pcap",
+  "expectedFile": "app-three-click.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "journey.example",
+      "ip": "1.2.8.4",
+      "evidenceSourceType": "DNS_A",
+      "confidenceClasses": [
+        "Strong_Correlation"
+      ]
+    },
+    {
+      "domain": "journey.example",
+      "ip": "1.2.8.4",
+      "evidenceSourceType": "TLS_SNI",
+      "confidenceClasses": [
+        "Direct_Observation"
+      ]
+    }
+  ],
+  "findings": [
+    "rare-first-seen-domain"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "app": {
+      "journey": {
+        "domain": "journey.example",
+        "maxClicks": 3,
+        "withinLimit": true,
+        "hasPacketsRoute": true,
+        "hasReturnedPackets": true
+      },
+      "investigation": {
+        "domain": "journey.example",
+        "dnsCount": 1,
+        "tlsCount": 1,
+        "attributionCount": 2,
+        "hasPacketsRoute": true
+      }
+    }
+  }
+}

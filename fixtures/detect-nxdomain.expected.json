@@ -1,0 +1,23 @@
+{
+  "scenarioId": "detect-nxdomain",
+  "category": "F5",
+  "description": "Twenty-one NXDOMAIN answers spanning the full window raise excessive-nxdomain-rate.",
+  "captureFile": "detect-nxdomain.pcap",
+  "expectedFile": "detect-nxdomain.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [],
+  "findings": [
+    "excessive-nxdomain-rate"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "dnsCount": 21,
+    "mappingCount": 0
+  }
+}

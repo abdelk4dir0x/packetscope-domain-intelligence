@@ -1,0 +1,60 @@
+{
+  "scenarioId": "app-dashboard",
+  "category": "F7",
+  "description": "Dashboard summary, DNS health and top domains reflect the capture.",
+  "captureFile": "app-dashboard.pcap",
+  "expectedFile": "app-dashboard.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "dashboard.example",
+      "ip": "1.2.8.1",
+      "evidenceSourceType": "DNS_A",
+      "confidenceClasses": [
+        "Strong_Correlation"
+      ]
+    },
+    {
+      "domain": "dashboard.example",
+      "ip": "1.2.8.1",
+      "evidenceSourceType": "TLS_SNI",
+      "confidenceClasses": [
+        "Direct_Observation"
+      ]
+    }
+  ],
+  "findings": [
+    "rare-first-seen-domain"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "app": {
+      "dashboard": {
+        "summary": {
+          "totalPacketCount": 3,
+          "totalUniqueInternalHosts": 1,
+          "totalUniqueDomains": 1,
+          "totalMappings": 2,
+          "totalFlowAttributions": 3
+        },
+        "dnsHealth": {
+          "totalQueries": 1,
+          "totalResponses": 1,
+          "unanswered": 0,
+          "unsolicited": 0
+        },
+        "topDomains": [
+          "dashboard.example"
+        ],
+        "encryptedDnsMessage": null,
+        "allIndicatorOnly": true
+      }
+    }
+  }
+}

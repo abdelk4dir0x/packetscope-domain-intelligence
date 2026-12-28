@@ -1,0 +1,48 @@
+{
+  "scenarioId": "ipv6-fragments",
+  "category": "F2",
+  "description": "An IPv6-fragmented DNS response is reassembled before parsing.",
+  "captureFile": "ipv6-fragments.pcap",
+  "expectedFile": "ipv6-fragments.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8",
+      "2001:db8::/32"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "frag6.example",
+      "ip": "2001:db8::46",
+      "evidenceSourceType": "DNS_AAAA",
+      "confidenceClasses": []
+    }
+  ],
+  "findings": [
+    "rare-first-seen-domain"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "dnsCount": 1,
+    "dnsIncludes": [
+      {
+        "queryName": "frag6.example",
+        "sourceType": "DNS",
+        "queryType": 28,
+        "responseCode": "NOERROR",
+        "answerRecords": [
+          {
+            "rrType": "AAAA",
+            "rdata": "2001:db8::46",
+            "ttl": 90
+          }
+        ],
+        "unanswered": false,
+        "unsolicited": false
+      }
+    ],
+    "mappingCount": 1
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "scenarioId": "app-export-csv",
+  "category": "F7",
+  "description": "CSV export contains the expected mapping row and safe header.",
+  "captureFile": "app-export-csv.pcap",
+  "expectedFile": "app-export-csv.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "csv.example",
+      "ip": "1.2.8.7",
+      "evidenceSourceType": "DNS_A",
+      "confidenceClasses": []
+    }
+  ],
+  "findings": [
+    "rare-first-seen-domain"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "app": {
+      "exportCsv": {
+        "contains": [
+          "csv.example",
+          "1.2.8.7",
+          "DNS_A"
+        ],
+        "rowCount": 1,
+        "containsAll": true,
+        "headerPresent": true
+      }
+    }
+  }
+}

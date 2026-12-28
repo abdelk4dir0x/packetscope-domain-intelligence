@@ -1,0 +1,53 @@
+{
+  "scenarioId": "correlation-two-hosts",
+  "category": "F4",
+  "description": "Two internal hosts resolving one domain to different IPs keep distinct FlowAttributions.",
+  "captureFile": "correlation-two-hosts.pcap",
+  "expectedFile": "correlation-two-hosts.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "two-hosts.example",
+      "ip": "1.2.6.10",
+      "evidenceSourceType": "DNS_A",
+      "confidenceClasses": [
+        "Strong_Correlation"
+      ]
+    },
+    {
+      "domain": "two-hosts.example",
+      "ip": "1.2.6.11",
+      "evidenceSourceType": "DNS_A",
+      "confidenceClasses": [
+        "Strong_Correlation"
+      ]
+    }
+  ],
+  "findings": [],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "attributionCount": 4,
+    "attributionIncludes": [
+      {
+        "domain": "two-hosts.example",
+        "evidenceSourceType": "DNS_A",
+        "confidenceClass": "Strong_Correlation",
+        "internalHost": "10.0.0.5",
+        "ipAddress": "1.2.6.10"
+      },
+      {
+        "domain": "two-hosts.example",
+        "evidenceSourceType": "DNS_A",
+        "confidenceClass": "Strong_Correlation",
+        "internalHost": "10.0.0.6",
+        "ipAddress": "1.2.6.11"
+      }
+    ]
+  }
+}

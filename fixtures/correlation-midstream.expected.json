@@ -1,0 +1,30 @@
+{
+  "scenarioId": "correlation-midstream",
+  "category": "F4",
+  "description": "Capture-started-mid-session is Unverified and suppresses no-preceding-DNS.",
+  "captureFile": "correlation-midstream.pcap",
+  "expectedFile": "correlation-midstream.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ],
+    "captureStartedMidSession": true
+  },
+  "domainMappings": [],
+  "findings": [],
+  "findingExcludes": [
+    "no-preceding-dns"
+  ],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "attributions": [
+      {
+        "domain": null,
+        "evidenceSourceType": null,
+        "confidenceClass": "Unverified",
+        "unknownReason": "no SNI"
+      }
+    ]
+  }
+}

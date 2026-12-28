@@ -1,0 +1,58 @@
+{
+  "scenarioId": "dns-effective-ttl",
+  "category": "F1",
+  "description": "effectiveTTL from a CNAME chain controls Strong vs Weak at the observation-window boundary.",
+  "captureFile": "dns-effective-ttl.pcap",
+  "expectedFile": "dns-effective-ttl.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "effective.example",
+      "ip": "1.2.3.9",
+      "evidenceSourceType": "DNS_A",
+      "confidenceClasses": [
+        "Strong_Correlation",
+        "Weak_Correlation"
+      ]
+    }
+  ],
+  "findings": [
+    "rare-first-seen-domain"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "packetCount": 4,
+    "mappingCount": 1,
+    "mappingIncludes": [
+      {
+        "domain": "effective.example",
+        "ip": "1.2.3.9",
+        "ttl": 20,
+        "effectiveTtl": 20,
+        "observationWindowStart": 2000000,
+        "observationWindowEnd": 22000000
+      }
+    ],
+    "attributionCount": 3,
+    "attributionIncludes": [
+      {
+        "domain": "effective.example",
+        "evidenceSourceType": "DNS_A",
+        "confidenceClass": "Strong_Correlation",
+        "ttlWindowValid": true
+      },
+      {
+        "domain": "effective.example",
+        "evidenceSourceType": "DNS_A",
+        "confidenceClass": "Weak_Correlation",
+        "ttlWindowValid": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "scenarioId": "correlation-direct-http",
+  "category": "F4",
+  "description": "HTTP Host on the identical flow is Direct_Observation.",
+  "captureFile": "correlation-direct-http.pcap",
+  "expectedFile": "correlation-direct-http.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "direct-http.example",
+      "ip": "1.2.6.2",
+      "evidenceSourceType": "HTTP_HOST",
+      "confidenceClasses": [
+        "Direct_Observation"
+      ]
+    }
+  ],
+  "findings": [
+    "rare-first-seen-domain",
+    "no-preceding-dns"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "attributions": [
+      {
+        "domain": "direct-http.example",
+        "evidenceSourceType": "HTTP_HOST",
+        "confidenceClass": "Direct_Observation",
+        "directHostEvidence": true
+      }
+    ]
+  }
+}

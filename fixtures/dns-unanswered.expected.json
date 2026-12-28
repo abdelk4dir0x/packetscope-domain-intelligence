@@ -1,0 +1,42 @@
+{
+  "scenarioId": "dns-unanswered",
+  "category": "F1",
+  "description": "A query with no response is marked unanswered at finalization.",
+  "captureFile": "dns-unanswered.pcap",
+  "expectedFile": "dns-unanswered.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [],
+  "findings": [],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "packetCount": 1,
+    "dnsCount": 1,
+    "dnsIncludes": [
+      {
+        "queryName": "unanswered.example",
+        "sourceType": "DNS",
+        "queryType": 1,
+        "responseCode": null,
+        "answerRecords": [],
+        "unanswered": true,
+        "unsolicited": false
+      }
+    ],
+    "mappingCount": 0,
+    "app": {
+      "dashboard": {
+        "dnsHealth": {
+          "unanswered": 1,
+          "totalQueries": 1,
+          "totalResponses": 0
+        }
+      }
+    }
+  }
+}

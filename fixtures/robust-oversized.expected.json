@@ -1,0 +1,25 @@
+{
+  "scenarioId": "robust-oversized",
+  "category": "F6",
+  "description": "A captured length above maxPacketAlloc is rejected with OversizedField.",
+  "captureFile": "robust-oversized.pcap",
+  "expectedFile": "robust-oversized.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [],
+  "findings": [],
+  "findingExcludes": [],
+  "parseErrors": [
+    "OversizedField"
+  ],
+  "parseErrorExcludes": [],
+  "expected": {
+    "packetCount": 0,
+    "parseErrorCodes": [
+      "OversizedField"
+    ]
+  }
+}

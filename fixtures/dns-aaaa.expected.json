@@ -1,0 +1,57 @@
+{
+  "scenarioId": "dns-aaaa",
+  "category": "F1",
+  "description": "AAAA query/response yields one DNS_AAAA mapping.",
+  "captureFile": "dns-aaaa.pcap",
+  "expectedFile": "dns-aaaa.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "dns-aaaa.example",
+      "ip": "2001:db8::44",
+      "evidenceSourceType": "DNS_AAAA",
+      "confidenceClasses": []
+    }
+  ],
+  "findings": [
+    "rare-first-seen-domain"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "packetCount": 2,
+    "dnsCount": 1,
+    "dnsIncludes": [
+      {
+        "queryName": "dns-aaaa.example",
+        "sourceType": "DNS",
+        "queryType": 28,
+        "responseCode": "NOERROR",
+        "answerRecords": [
+          {
+            "rrType": "AAAA",
+            "rdata": "2001:db8::44",
+            "ttl": 120
+          }
+        ],
+        "unanswered": false,
+        "unsolicited": false
+      }
+    ],
+    "mappingCount": 1,
+    "mappingIncludes": [
+      {
+        "domain": "dns-aaaa.example",
+        "ip": "2001:db8::44",
+        "evidenceSourceType": "DNS_AAAA",
+        "ttl": 120,
+        "effectiveTtl": 120
+      }
+    ]
+  }
+}

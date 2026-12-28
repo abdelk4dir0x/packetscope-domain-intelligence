@@ -1,0 +1,40 @@
+{
+  "scenarioId": "detect-prior-dns",
+  "category": "F5",
+  "description": "A prior DNS answer suppresses no-preceding-dns and yields Strong_Correlation.",
+  "captureFile": "detect-prior-dns.pcap",
+  "expectedFile": "detect-prior-dns.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "prior.example",
+      "ip": "1.2.7.5",
+      "evidenceSourceType": "DNS_A",
+      "confidenceClasses": [
+        "Strong_Correlation"
+      ]
+    }
+  ],
+  "findings": [
+    "rare-first-seen-domain"
+  ],
+  "findingExcludes": [
+    "no-preceding-dns"
+  ],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "attributionCount": 2,
+    "attributionIncludes": [
+      {
+        "domain": "prior.example",
+        "evidenceSourceType": "DNS_A",
+        "confidenceClass": "Strong_Correlation"
+      }
+    ]
+  }
+}

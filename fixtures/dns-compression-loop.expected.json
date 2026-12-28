@@ -1,0 +1,26 @@
+{
+  "scenarioId": "dns-compression-loop",
+  "category": "F1",
+  "description": "A self-referential DNS name is rejected with CompressionLoop.",
+  "captureFile": "dns-compression-loop.pcap",
+  "expectedFile": "dns-compression-loop.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [],
+  "findings": [],
+  "findingExcludes": [],
+  "parseErrors": [
+    "CompressionLoop"
+  ],
+  "parseErrorExcludes": [],
+  "expected": {
+    "packetCount": 1,
+    "dnsCount": 0,
+    "parseErrorCodes": [
+      "CompressionLoop"
+    ]
+  }
+}

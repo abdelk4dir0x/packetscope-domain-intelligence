@@ -1,0 +1,41 @@
+{
+  "scenarioId": "app-encrypted-dns",
+  "category": "F7",
+  "description": "Encrypted DNS is indicated on the dashboard when DoT is observed.",
+  "captureFile": "app-encrypted-dns.pcap",
+  "expectedFile": "app-encrypted-dns.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "private-dns.example",
+      "ip": "1.2.8.11",
+      "evidenceSourceType": "TLS_SNI",
+      "confidenceClasses": [
+        "Direct_Observation"
+      ]
+    }
+  ],
+  "findings": [
+    "dot-likely",
+    "possible-doh-sni"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "app": {
+      "encryptedDns": {
+        "present": true,
+        "message": "Encrypted DNS likely, domain mapping may be incomplete.",
+        "indicatorCount": 1
+      },
+      "dashboard": {
+        "encryptedDnsMessage": "Encrypted DNS likely, domain mapping may be incomplete."
+      }
+    }
+  }
+}

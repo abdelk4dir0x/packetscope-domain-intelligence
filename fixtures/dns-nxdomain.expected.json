@@ -1,0 +1,33 @@
+{
+  "scenarioId": "dns-nxdomain",
+  "category": "F1",
+  "description": "NXDOMAIN is preserved, produces no mapping and is not an unanswered query.",
+  "captureFile": "dns-nxdomain.pcap",
+  "expectedFile": "dns-nxdomain.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [],
+  "findings": [],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "packetCount": 2,
+    "dnsCount": 1,
+    "dnsIncludes": [
+      {
+        "queryName": "missing.example",
+        "sourceType": "DNS",
+        "queryType": 1,
+        "responseCode": "NXDOMAIN",
+        "answerRecords": [],
+        "unanswered": false,
+        "unsolicited": false
+      }
+    ],
+    "mappingCount": 0
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "scenarioId": "correlation-dual-stack",
+  "category": "F4",
+  "description": "A+AAAA mappings coexist while only the connected IPv4 flow is attributed.",
+  "captureFile": "correlation-dual-stack.pcap",
+  "expectedFile": "correlation-dual-stack.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "dual.example",
+      "ip": "1.2.6.9",
+      "evidenceSourceType": "DNS_A",
+      "confidenceClasses": [
+        "Strong_Correlation"
+      ]
+    },
+    {
+      "domain": "dual.example",
+      "ip": "1.2.6.9",
+      "evidenceSourceType": "TLS_SNI",
+      "confidenceClasses": [
+        "Direct_Observation"
+      ]
+    },
+    {
+      "domain": "dual.example",
+      "ip": "2001:db8::9",
+      "evidenceSourceType": "DNS_AAAA",
+      "confidenceClasses": []
+    }
+  ],
+  "findings": [],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "mappingCount": 3,
+    "attributionCount": 3,
+    "attributionIncludes": [
+      {
+        "domain": "dual.example",
+        "evidenceSourceType": "TLS_SNI",
+        "confidenceClass": "Direct_Observation"
+      },
+      {
+        "domain": "dual.example",
+        "evidenceSourceType": "DNS_A",
+        "confidenceClass": "Strong_Correlation"
+      }
+    ]
+  }
+}

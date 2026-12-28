@@ -1,0 +1,43 @@
+{
+  "scenarioId": "tcp-overlap",
+  "category": "F2",
+  "description": "Conflicting overlapping segments keep the first bytes and emit an OverlapDetected event.",
+  "captureFile": "tcp-overlap.pcap",
+  "expectedFile": "tcp-overlap.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "first.example",
+      "ip": "1.2.4.4",
+      "evidenceSourceType": "HTTP_HOST",
+      "confidenceClasses": [
+        "Direct_Observation"
+      ]
+    }
+  ],
+  "findings": [
+    "rare-first-seen-domain",
+    "no-preceding-dns"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "httpCount": 1,
+    "httpIncludes": [
+      {
+        "hostValue": "first.example"
+      }
+    ],
+    "reassemblyEventIncludes": [
+      {
+        "type": "OverlapDetected",
+        "policy": "FirstWins"
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "scenarioId": "punycode-lookalike",
+  "category": "Additional",
+  "description": "A mixed-script Punycode label resembling a brand raises punycode-idn-lookalike.",
+  "captureFile": "punycode-lookalike.pcap",
+  "expectedFile": "punycode-lookalike.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "xn--pypal-4ve.com",
+      "ip": "1.2.9.2",
+      "evidenceSourceType": "DNS_A",
+      "confidenceClasses": []
+    }
+  ],
+  "findings": [
+    "punycode-idn-lookalike"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "dnsCount": 1
+  }
+}

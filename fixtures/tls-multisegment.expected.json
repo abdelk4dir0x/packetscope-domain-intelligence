@@ -1,0 +1,40 @@
+{
+  "scenarioId": "tls-multisegment",
+  "category": "F3",
+  "description": "An out-of-order multi-segment ClientHello is reassembled and parsed completely.",
+  "captureFile": "tls-multisegment.pcap",
+  "expectedFile": "tls-multisegment.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "tls-seg.example",
+      "ip": "1.2.5.4",
+      "evidenceSourceType": "TLS_SNI",
+      "confidenceClasses": [
+        "Direct_Observation"
+      ]
+    }
+  ],
+  "findings": [
+    "rare-first-seen-domain",
+    "no-preceding-dns"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "tlsCount": 1,
+    "tlsIncludes": [
+      {
+        "sniKind": "Present",
+        "sniName": "tls-seg.example",
+        "parseStatus": "Complete"
+      }
+    ],
+    "mappingCount": 1
+  }
+}

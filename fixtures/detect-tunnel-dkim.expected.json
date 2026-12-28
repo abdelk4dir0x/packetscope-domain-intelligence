@@ -1,0 +1,22 @@
+{
+  "scenarioId": "detect-tunnel-dkim",
+  "category": "F5",
+  "description": "DKIM key queries are excluded from the tunneling heuristic.",
+  "captureFile": "detect-tunnel-dkim.pcap",
+  "expectedFile": "detect-tunnel-dkim.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [],
+  "findings": [],
+  "findingExcludes": [
+    "dns-tunneling-indicator"
+  ],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "dnsCount": 12
+  }
+}

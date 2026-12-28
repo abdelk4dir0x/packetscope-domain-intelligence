@@ -1,0 +1,38 @@
+{
+  "scenarioId": "app-note-persist",
+  "category": "F7",
+  "description": "An analyst note survives canonical export and session restore.",
+  "captureFile": "app-note-persist.pcap",
+  "expectedFile": "app-note-persist.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "note.example",
+      "ip": "1.2.8.5",
+      "evidenceSourceType": "DNS_A",
+      "confidenceClasses": []
+    }
+  ],
+  "findings": [
+    "rare-first-seen-domain"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "app": {
+      "notes": {
+        "target": "domain:note.example",
+        "text": "Reviewed and benign",
+        "saved": true,
+        "exportContains": true,
+        "restoredCount": 1,
+        "restoredText": "Reviewed and benign"
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "scenarioId": "tls-partial",
+  "category": "F3",
+  "description": "A truncated ClientHello is Partial and yields no SNI mapping.",
+  "captureFile": "tls-partial.pcap",
+  "expectedFile": "tls-partial.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [],
+  "findings": [
+    "no-preceding-dns"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "tlsCount": 1,
+    "tlsIncludes": [
+      {
+        "sniKind": "Absent",
+        "parseStatus": "Partial",
+        "parseReason": "truncated cipher suites"
+      }
+    ],
+    "mappingCount": 0
+  }
+}

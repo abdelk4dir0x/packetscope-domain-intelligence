@@ -1,0 +1,46 @@
+{
+  "scenarioId": "mdns",
+  "category": "F1",
+  "description": "mDNS on 224.0.0.251:5353 is identified as DnsSourceType mDNS.",
+  "captureFile": "mdns.pcap",
+  "expectedFile": "mdns.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "printer.local",
+      "ip": "10.0.0.50",
+      "evidenceSourceType": "DNS_A",
+      "confidenceClasses": []
+    }
+  ],
+  "findings": [],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "packetCount": 2,
+    "dnsCount": 1,
+    "dnsIncludes": [
+      {
+        "queryName": "printer.local",
+        "sourceType": "mDNS",
+        "queryType": 1,
+        "responseCode": "NOERROR",
+        "answerRecords": [
+          {
+            "rrType": "A",
+            "rdata": "10.0.0.50",
+            "ttl": 120
+          }
+        ],
+        "unanswered": false,
+        "unsolicited": false
+      }
+    ],
+    "mappingCount": 1
+  }
+}

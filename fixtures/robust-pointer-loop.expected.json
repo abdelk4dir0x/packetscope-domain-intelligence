@@ -1,0 +1,23 @@
+{
+  "scenarioId": "robust-pointer-loop",
+  "category": "F6",
+  "description": "A maximum-depth compression pointer loop is contained as a parse error.",
+  "captureFile": "robust-pointer-loop.pcap",
+  "expectedFile": "robust-pointer-loop.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [],
+  "findings": [],
+  "findingExcludes": [],
+  "parseErrors": [
+    "CompressionLoop"
+  ],
+  "parseErrorExcludes": [],
+  "expected": {
+    "packetCount": 1,
+    "dnsCount": 0
+  }
+}

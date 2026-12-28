@@ -1,0 +1,29 @@
+{
+  "scenarioId": "detect-dga",
+  "category": "F5",
+  "description": "A domain matching four DGA indicators raises dga-like-domain.",
+  "captureFile": "detect-dga.pcap",
+  "expectedFile": "detect-dga.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "qzxvbnmkjhgfdertp.com",
+      "ip": "1.2.7.1",
+      "evidenceSourceType": "DNS_A",
+      "confidenceClasses": []
+    }
+  ],
+  "findings": [
+    "dga-like-domain"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "dnsCount": 1
+  }
+}

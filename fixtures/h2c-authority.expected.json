@@ -1,0 +1,49 @@
+{
+  "scenarioId": "h2c-authority",
+  "category": "F3",
+  "description": "A real HPACK :authority in h2c is direct HTTP/2 evidence.",
+  "captureFile": "h2c-authority.pcap",
+  "expectedFile": "h2c-authority.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "h2c.example",
+      "ip": "1.2.5.8",
+      "evidenceSourceType": "HTTP2_AUTHORITY",
+      "confidenceClasses": [
+        "Direct_Observation"
+      ]
+    }
+  ],
+  "findings": [
+    "rare-first-seen-domain",
+    "no-preceding-dns"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "httpCount": 1,
+    "httpIncludes": [
+      {
+        "version": "HTTP2",
+        "hostValue": "h2c.example",
+        "method": "GET",
+        "path": "/x",
+        "parseStatus": "Complete"
+      }
+    ],
+    "attributions": [
+      {
+        "domain": "h2c.example",
+        "evidenceSourceType": "HTTP2_AUTHORITY",
+        "confidenceClass": "Direct_Observation",
+        "directHostEvidence": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "scenarioId": "app-explorer-filter",
+  "category": "F7",
+  "description": "Packet Explorer filters to the exact destination IP subset.",
+  "captureFile": "app-explorer-filter.pcap",
+  "expectedFile": "app-explorer-filter.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "explorer.example",
+      "ip": "1.2.8.2",
+      "evidenceSourceType": "DNS_A",
+      "confidenceClasses": [
+        "Strong_Correlation"
+      ]
+    },
+    {
+      "domain": "explorer.example",
+      "ip": "1.2.8.2",
+      "evidenceSourceType": "HTTP_HOST",
+      "confidenceClasses": [
+        "Direct_Observation"
+      ]
+    }
+  ],
+  "findings": [
+    "rare-first-seen-domain",
+    "no-preceding-dns"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "app": {
+      "explorer": {
+        "query": {
+          "filters": {
+            "dstIp": "1.2.8.2"
+          }
+        },
+        "total": 1,
+        "pageCount": 1,
+        "rowIps": [
+          "1.2.8.2"
+        ],
+        "rowDomains": [
+          "explorer.example"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "scenarioId": "tcp-stream-limit",
+  "category": "F2",
+  "description": "Exceeding maxConcurrentStreams evicts the oldest stream with a structured event.",
+  "captureFile": "tcp-stream-limit.pcap",
+  "expectedFile": "tcp-stream-limit.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ],
+    "maxConcurrentStreams": 1
+  },
+  "domainMappings": [
+    {
+      "domain": "limit-one.example",
+      "ip": "1.2.4.6",
+      "evidenceSourceType": "HTTP_HOST",
+      "confidenceClasses": [
+        "Direct_Observation"
+      ]
+    },
+    {
+      "domain": "limit-two.example",
+      "ip": "1.2.4.7",
+      "evidenceSourceType": "HTTP_HOST",
+      "confidenceClasses": [
+        "Direct_Observation"
+      ]
+    }
+  ],
+  "findings": [
+    "no-preceding-dns"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "reassemblyEventIncludes": [
+      {
+        "type": "Incomplete",
+        "reason": "evicted: concurrent stream limit"
+      }
+    ],
+    "httpCount": 2
+  }
+}

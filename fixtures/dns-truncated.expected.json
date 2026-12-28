@@ -1,0 +1,26 @@
+{
+  "scenarioId": "dns-truncated",
+  "category": "F1",
+  "description": "A DNS header promising records beyond the datagram is rejected as Truncated.",
+  "captureFile": "dns-truncated.pcap",
+  "expectedFile": "dns-truncated.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [],
+  "findings": [],
+  "findingExcludes": [],
+  "parseErrors": [
+    "Truncated"
+  ],
+  "parseErrorExcludes": [],
+  "expected": {
+    "packetCount": 1,
+    "dnsCount": 0,
+    "parseErrorCodes": [
+      "Truncated"
+    ]
+  }
+}

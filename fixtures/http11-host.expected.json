@@ -1,0 +1,49 @@
+{
+  "scenarioId": "http11-host",
+  "category": "F3",
+  "description": "HTTP/1.1 Host is direct evidence on the identical flow.",
+  "captureFile": "http11-host.pcap",
+  "expectedFile": "http11-host.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "http11.example",
+      "ip": "1.2.5.7",
+      "evidenceSourceType": "HTTP_HOST",
+      "confidenceClasses": [
+        "Direct_Observation"
+      ]
+    }
+  ],
+  "findings": [
+    "rare-first-seen-domain",
+    "no-preceding-dns"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "httpCount": 1,
+    "httpIncludes": [
+      {
+        "version": "HTTP11",
+        "hostValue": "http11.example",
+        "method": "GET",
+        "path": "/page",
+        "parseStatus": "Complete"
+      }
+    ],
+    "attributions": [
+      {
+        "domain": "http11.example",
+        "evidenceSourceType": "HTTP_HOST",
+        "confidenceClass": "Direct_Observation",
+        "directHostEvidence": true
+      }
+    ]
+  }
+}

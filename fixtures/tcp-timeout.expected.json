@@ -1,0 +1,66 @@
+{
+  "scenarioId": "tcp-timeout",
+  "category": "F2",
+  "description": "A stream idle beyond the configured timeout is closed and a new connection instance is tracked.",
+  "captureFile": "tcp-timeout.pcap",
+  "expectedFile": "tcp-timeout.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "timeout-one.example",
+      "ip": "1.2.4.5",
+      "evidenceSourceType": "HTTP_HOST",
+      "confidenceClasses": [
+        "Direct_Observation"
+      ]
+    },
+    {
+      "domain": "timeout-two.example",
+      "ip": "1.2.4.5",
+      "evidenceSourceType": "HTTP_HOST",
+      "confidenceClasses": [
+        "Direct_Observation"
+      ]
+    }
+  ],
+  "findings": [
+    "no-preceding-dns"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "flowCount": 2,
+    "flows": [
+      {
+        "dstIp": "1.2.4.5",
+        "dstPort": 80,
+        "connectionInstance": 0
+      },
+      {
+        "dstIp": "1.2.4.5",
+        "dstPort": 80,
+        "connectionInstance": 1
+      }
+    ],
+    "httpCount": 2,
+    "httpIncludes": [
+      {
+        "hostValue": "timeout-one.example"
+      },
+      {
+        "hostValue": "timeout-two.example"
+      }
+    ],
+    "reassemblyEventIncludes": [
+      {
+        "type": "Incomplete",
+        "reason": "timeout"
+      }
+    ]
+  }
+}

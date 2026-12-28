@@ -1,0 +1,69 @@
+{
+  "scenarioId": "dns-a",
+  "category": "F1",
+  "description": "A query/response yields one DNS_A mapping with an intact observation window.",
+  "captureFile": "dns-a.pcap",
+  "expectedFile": "dns-a.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "dns-a.example",
+      "ip": "1.2.3.4",
+      "evidenceSourceType": "DNS_A",
+      "confidenceClasses": []
+    }
+  ],
+  "findings": [
+    "rare-first-seen-domain"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "packetCount": 2,
+    "dnsCount": 1,
+    "dnsIncludes": [
+      {
+        "queryName": "dns-a.example",
+        "sourceType": "DNS",
+        "queryType": 1,
+        "responseCode": "NOERROR",
+        "answerRecords": [
+          {
+            "rrType": "A",
+            "rdata": "1.2.3.4",
+            "ttl": 300
+          }
+        ],
+        "unanswered": false,
+        "unsolicited": false
+      }
+    ],
+    "mappingCount": 1,
+    "mappingIncludes": [
+      {
+        "domain": "dns-a.example",
+        "ip": "1.2.3.4",
+        "evidenceSourceType": "DNS_A",
+        "ttl": 300,
+        "effectiveTtl": 300,
+        "internalHosts": [
+          "10.0.0.5"
+        ]
+      }
+    ],
+    "attributionCount": 1,
+    "attributions": [
+      {
+        "domain": null,
+        "evidenceSourceType": null,
+        "confidenceClass": "Unverified",
+        "unknownReason": "resolver traffic"
+      }
+    ]
+  }
+}

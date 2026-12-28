@@ -1,0 +1,24 @@
+{
+  "scenarioId": "detect-beacon-low-count",
+  "category": "F5",
+  "description": "Nine periodic connections are below the beacon minimum and must not raise beaconing.",
+  "captureFile": "detect-beacon-low-count.pcap",
+  "expectedFile": "detect-beacon-low-count.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [],
+  "findings": [
+    "no-preceding-dns"
+  ],
+  "findingExcludes": [
+    "beaconing-indicator"
+  ],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "flowCount": 9
+  }
+}

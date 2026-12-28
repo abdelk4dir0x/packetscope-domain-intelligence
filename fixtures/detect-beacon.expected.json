@@ -1,0 +1,23 @@
+{
+  "scenarioId": "detect-beacon",
+  "category": "F5",
+  "description": "Ten connections at a regular interval over one hour raise beaconing-indicator.",
+  "captureFile": "detect-beacon.pcap",
+  "expectedFile": "detect-beacon.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [],
+  "findings": [
+    "beaconing-indicator",
+    "no-preceding-dns"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "flowCount": 10
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "scenarioId": "app-explanation",
+  "category": "F7",
+  "description": "Every flow attribution receives a non-empty explanation sentence.",
+  "captureFile": "app-explanation.pcap",
+  "expectedFile": "app-explanation.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "explain.example",
+      "ip": "1.2.8.9",
+      "evidenceSourceType": "DNS_A",
+      "confidenceClasses": [
+        "Strong_Correlation"
+      ]
+    }
+  ],
+  "findings": [
+    "rare-first-seen-domain",
+    "no-preceding-dns"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "app": {
+      "explanation": {
+        "count": 3,
+        "allNonEmpty": true,
+        "directMentioned": false
+      }
+    }
+  }
+}

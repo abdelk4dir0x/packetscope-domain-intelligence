@@ -1,0 +1,22 @@
+{
+  "scenarioId": "detect-nxdomain-low",
+  "category": "F5",
+  "description": "Nineteen NXDOMAIN answers are below threshold and must not raise excessive-nxdomain-rate.",
+  "captureFile": "detect-nxdomain-low.pcap",
+  "expectedFile": "detect-nxdomain-low.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [],
+  "findings": [],
+  "findingExcludes": [
+    "excessive-nxdomain-rate"
+  ],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "dnsCount": 19
+  }
+}

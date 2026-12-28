@@ -1,0 +1,39 @@
+{
+  "scenarioId": "correlation-weak-ttl",
+  "category": "F4",
+  "description": "A connection after effectiveTTL expiry is Weak_Correlation.",
+  "captureFile": "correlation-weak-ttl.pcap",
+  "expectedFile": "correlation-weak-ttl.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "weak-ttl.example",
+      "ip": "1.2.6.5",
+      "evidenceSourceType": "DNS_A",
+      "confidenceClasses": [
+        "Weak_Correlation"
+      ]
+    }
+  ],
+  "findings": [
+    "rare-first-seen-domain"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "attributionCount": 2,
+    "attributionIncludes": [
+      {
+        "domain": "weak-ttl.example",
+        "evidenceSourceType": "DNS_A",
+        "confidenceClass": "Weak_Correlation",
+        "ttlWindowValid": false
+      }
+    ]
+  }
+}

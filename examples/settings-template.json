@@ -1,0 +1,19 @@
+{
+  "internalCIDR": ["10.0.0.0/8", "fd00::/8"],
+  "baseline": [],
+  "baselineName": "my-baseline",
+  "blocklist": [],
+  "allowlist": [],
+  "popularDomains": [],
+  "hashAddressDomains": [],
+  "lookalikeTargets": ["apple", "google", "microsoft", "paypal", "amazon", "example.com"],
+  "knownDohResolvers": ["1.1.1.1", "8.8.8.8", "9.9.9.9"],
+  "knownDohEndpoints": [],
+  "fileHashBlocklist": [],
+  "suppressions": [],
+  "keyLogFilePath": null,
+  "storylineEnabled": true,
+  "storylineMessageExcerpts": false,
+  "storylineIdleGapMs": 300000,
+  "storylineMaxEventsPerHost": 400
+}

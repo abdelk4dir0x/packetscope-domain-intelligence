@@ -1,0 +1,51 @@
+{
+  "scenarioId": "app-export-json",
+  "category": "F7",
+  "description": "JSON export contains every required section and indicator labels.",
+  "captureFile": "app-export-json.pcap",
+  "expectedFile": "app-export-json.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "export-json.example",
+      "ip": "1.2.8.6",
+      "evidenceSourceType": "DNS_A",
+      "confidenceClasses": []
+    }
+  ],
+  "findings": [
+    "rare-first-seen-domain"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "app": {
+      "exportJson": {
+        "requiredKeys": [
+          "format",
+          "formatVersion",
+          "mappings",
+          "flowAttributions",
+          "dns",
+          "tls",
+          "quic",
+          "http",
+          "flows",
+          "findings",
+          "glossary"
+        ],
+        "format": "packetscope-domain-intelligence",
+        "formatVersion": 1,
+        "mappingCount": 1,
+        "findingCount": 1,
+        "requiredKeysPresent": true,
+        "allIndicators": true
+      }
+    }
+  }
+}

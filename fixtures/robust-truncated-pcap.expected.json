@@ -1,0 +1,25 @@
+{
+  "scenarioId": "robust-truncated-pcap",
+  "category": "F6",
+  "description": "A PCAP record cut off mid-payload yields a Truncated error and stops cleanly.",
+  "captureFile": "robust-truncated-pcap.pcap",
+  "expectedFile": "robust-truncated-pcap.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [],
+  "findings": [],
+  "findingExcludes": [],
+  "parseErrors": [
+    "Truncated"
+  ],
+  "parseErrorExcludes": [],
+  "expected": {
+    "packetCount": 0,
+    "parseErrorCodes": [
+      "Truncated"
+    ]
+  }
+}

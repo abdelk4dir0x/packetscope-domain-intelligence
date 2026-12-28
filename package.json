@@ -1,0 +1,27 @@
+{
+  "name": "packetscope-domain-intelligence",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline PCAP domain-intelligence analyzer with a local browser interface",
+  "bin": {
+    "packetscope": "bin/packetscope.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node bin/packetscope.js serve",
+    "serve": "node bin/packetscope.js serve",
+    "help": "node bin/packetscope.js --help",
+    "test": "node --test",
+    "test:offline": "node --import ./tools/offline-guard.js --test",
+    "test:coverage": "node --test --experimental-test-coverage",
+    "mutation": "node tools/mutation.js",
+    "lint": "node tools/lint.js",
+    "benchmark": "node tools/benchmark.js",
+    "fuzz": "node tools/fuzz.js",
+    "scenarios": "node tools/scenarios.js",
+    "analyze": "node tools/analyze.js"
+  }
+}

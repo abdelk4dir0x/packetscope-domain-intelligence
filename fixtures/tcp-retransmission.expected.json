@@ -1,0 +1,34 @@
+{
+  "scenarioId": "tcp-retransmission",
+  "category": "F2",
+  "description": "A byte-identical retransmission does not duplicate the HTTP observation.",
+  "captureFile": "tcp-retransmission.pcap",
+  "expectedFile": "tcp-retransmission.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "retrans.example",
+      "ip": "1.2.4.3",
+      "evidenceSourceType": "HTTP_HOST",
+      "confidenceClasses": [
+        "Direct_Observation"
+      ]
+    }
+  ],
+  "findings": [
+    "rare-first-seen-domain",
+    "no-preceding-dns"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "httpCount": 1,
+    "mappingCount": 1,
+    "flowCount": 1
+  }
+}

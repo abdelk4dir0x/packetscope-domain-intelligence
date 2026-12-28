@@ -1,0 +1,46 @@
+{
+  "scenarioId": "app-graph",
+  "category": "F7",
+  "description": "The graph renders direct and strong edges but no inferred shared-IP edge.",
+  "captureFile": "app-graph.pcap",
+  "expectedFile": "app-graph.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "graph.example",
+      "ip": "1.2.8.8",
+      "evidenceSourceType": "DNS_A",
+      "confidenceClasses": [
+        "Strong_Correlation"
+      ]
+    },
+    {
+      "domain": "graph.example",
+      "ip": "1.2.8.8",
+      "evidenceSourceType": "HTTP_HOST",
+      "confidenceClasses": [
+        "Direct_Observation"
+      ]
+    }
+  ],
+  "findings": [
+    "rare-first-seen-domain"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "app": {
+      "graph": {
+        "edgeCount": 2,
+        "associationEdgeCount": 0,
+        "falseSharedEdge": false,
+        "noFalseEdgeRule": true
+      }
+    }
+  }
+}

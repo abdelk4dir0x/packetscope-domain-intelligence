@@ -1,0 +1,56 @@
+{
+  "scenarioId": "tls-sni",
+  "category": "F3",
+  "description": "TLS SNI produces direct evidence and records the unavailable HTTP/2 authority as a flow note.",
+  "captureFile": "tls-sni.pcap",
+  "expectedFile": "tls-sni.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "tls.example",
+      "ip": "1.2.5.1",
+      "evidenceSourceType": "TLS_SNI",
+      "confidenceClasses": [
+        "Direct_Observation"
+      ]
+    }
+  ],
+  "findings": [
+    "rare-first-seen-domain",
+    "no-preceding-dns"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "tlsCount": 1,
+    "tlsIncludes": [
+      {
+        "sniKind": "Present",
+        "sniName": "tls.example",
+        "alpnValues": [
+          "h2"
+        ],
+        "parseStatus": "Complete"
+      }
+    ],
+    "httpCount": 0,
+    "notesInclude": [
+      {
+        "text": "HTTP/2 over TLS, :authority not available without key log"
+      }
+    ],
+    "attributions": [
+      {
+        "domain": "tls.example",
+        "evidenceSourceType": "TLS_SNI",
+        "confidenceClass": "Direct_Observation",
+        "directHostEvidence": true
+      }
+    ]
+  }
+}

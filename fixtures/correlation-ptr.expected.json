@@ -1,0 +1,40 @@
+{
+  "scenarioId": "correlation-ptr",
+  "category": "F4",
+  "description": "PTR evidence is enrichment only and never exceeds Weak_Correlation.",
+  "captureFile": "correlation-ptr.pcap",
+  "expectedFile": "correlation-ptr.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "ptr.example",
+      "ip": "1.2.6.60",
+      "evidenceSourceType": "PTR",
+      "confidenceClasses": [
+        "Weak_Correlation"
+      ]
+    }
+  ],
+  "findings": [
+    "no-preceding-dns"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "attributionCount": 2,
+    "attributionIncludes": [
+      {
+        "domain": "ptr.example",
+        "evidenceSourceType": "PTR",
+        "confidenceClass": "Weak_Correlation",
+        "ttlWindowValid": true,
+        "directHostEvidence": false
+      }
+    ]
+  }
+}

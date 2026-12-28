@@ -1,0 +1,32 @@
+{
+  "scenarioId": "blocklist",
+  "category": "Additional",
+  "description": "An analyst-supplied blocklist match raises blocklist-match.",
+  "captureFile": "blocklist.pcap",
+  "expectedFile": "blocklist.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ],
+    "blocklist": [
+      "blocklisted.example"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "blocklisted.example",
+      "ip": "1.2.9.3",
+      "evidenceSourceType": "DNS_A",
+      "confidenceClasses": []
+    }
+  ],
+  "findings": [
+    "blocklist-match"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "dnsCount": 1
+  }
+}

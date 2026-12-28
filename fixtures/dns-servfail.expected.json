@@ -1,0 +1,33 @@
+{
+  "scenarioId": "dns-servfail",
+  "category": "F1",
+  "description": "SERVFAIL is preserved and produces no mapping.",
+  "captureFile": "dns-servfail.pcap",
+  "expectedFile": "dns-servfail.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [],
+  "findings": [],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "packetCount": 2,
+    "dnsCount": 1,
+    "dnsIncludes": [
+      {
+        "queryName": "servfail.example",
+        "sourceType": "DNS",
+        "queryType": 1,
+        "responseCode": "SERVFAIL",
+        "answerRecords": [],
+        "unanswered": false,
+        "unsolicited": false
+      }
+    ],
+    "mappingCount": 0
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "scenarioId": "dns-cname-chain",
+  "category": "F1",
+  "description": "CNAME chain uses the minimum TTL as the effectiveTTL.",
+  "captureFile": "dns-cname-chain.pcap",
+  "expectedFile": "dns-cname-chain.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "www.cname.example",
+      "ip": "1.2.3.5",
+      "evidenceSourceType": "DNS_A",
+      "confidenceClasses": []
+    }
+  ],
+  "findings": [
+    "rare-first-seen-domain"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "packetCount": 2,
+    "dnsCount": 1,
+    "dnsIncludes": [
+      {
+        "queryName": "www.cname.example",
+        "cnameChain": [
+          "cdn.cname-provider.example"
+        ],
+        "answerRecords": [
+          {
+            "rrType": "CNAME",
+            "rdata": "cdn.cname-provider.example",
+            "ttl": 120
+          },
+          {
+            "rrType": "A",
+            "rdata": "1.2.3.5",
+            "ttl": 60
+          }
+        ]
+      }
+    ],
+    "mappingCount": 1,
+    "mappingIncludes": [
+      {
+        "domain": "www.cname.example",
+        "ip": "1.2.3.5",
+        "evidenceSourceType": "DNS_A",
+        "ttl": 60,
+        "effectiveTtl": 60,
+        "internalHosts": [
+          "10.0.0.5"
+        ]
+      }
+    ]
+  }
+}

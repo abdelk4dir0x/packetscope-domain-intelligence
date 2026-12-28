@@ -1,0 +1,40 @@
+{
+  "scenarioId": "detect-doh",
+  "category": "F5",
+  "description": "A connection to a configured DoH resolver raises the DoH indicator.",
+  "captureFile": "detect-doh.pcap",
+  "expectedFile": "detect-doh.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ],
+    "knownDohResolvers": [
+      "1.1.1.1"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "cloudflare-dns.com",
+      "ip": "1.1.1.1",
+      "evidenceSourceType": "TLS_SNI",
+      "confidenceClasses": [
+        "Direct_Observation"
+      ]
+    }
+  ],
+  "findings": [
+    "doh-likely",
+    "no-preceding-dns"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "app": {
+      "encryptedDns": {
+        "present": true,
+        "indicatorCount": 1
+      }
+    }
+  }
+}

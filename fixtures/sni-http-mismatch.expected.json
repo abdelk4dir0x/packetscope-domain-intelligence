@@ -1,0 +1,52 @@
+{
+  "scenarioId": "sni-http-mismatch",
+  "category": "Additional",
+  "description": "SNI and HTTP Host differing on one flow raise sni-http-host-mismatch.",
+  "captureFile": "sni-http-mismatch.pcap",
+  "expectedFile": "sni-http-mismatch.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "actual.example",
+      "ip": "1.2.9.1",
+      "evidenceSourceType": "HTTP_HOST",
+      "confidenceClasses": [
+        "Direct_Observation"
+      ]
+    },
+    {
+      "domain": "mismatch.example",
+      "ip": "1.2.9.1",
+      "evidenceSourceType": "TLS_SNI",
+      "confidenceClasses": [
+        "Direct_Observation"
+      ]
+    }
+  ],
+  "findings": [
+    "sni-http-host-mismatch",
+    "no-preceding-dns"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "tlsCount": 1,
+    "httpCount": 1,
+    "httpIncludes": [
+      {
+        "version": "HTTP11",
+        "hostValue": "actual.example"
+      }
+    ],
+    "notesInclude": [
+      {
+        "text": "HTTP/2 over TLS, :authority not available without key log"
+      }
+    ]
+  }
+}

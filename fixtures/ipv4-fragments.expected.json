@@ -1,0 +1,47 @@
+{
+  "scenarioId": "ipv4-fragments",
+  "category": "F2",
+  "description": "An IPv4-fragmented DNS response is reassembled before parsing.",
+  "captureFile": "ipv4-fragments.pcap",
+  "expectedFile": "ipv4-fragments.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "frag4.example",
+      "ip": "1.2.4.1",
+      "evidenceSourceType": "DNS_A",
+      "confidenceClasses": []
+    }
+  ],
+  "findings": [
+    "rare-first-seen-domain"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "dnsCount": 1,
+    "dnsIncludes": [
+      {
+        "queryName": "frag4.example",
+        "sourceType": "DNS",
+        "queryType": 1,
+        "responseCode": "NOERROR",
+        "answerRecords": [
+          {
+            "rrType": "A",
+            "rdata": "1.2.4.1",
+            "ttl": 90
+          }
+        ],
+        "unanswered": false,
+        "unsolicited": false
+      }
+    ],
+    "mappingCount": 1
+  }
+}

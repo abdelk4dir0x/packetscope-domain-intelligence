@@ -1,0 +1,49 @@
+{
+  "scenarioId": "dns-ttl-boundary",
+  "category": "F1",
+  "description": "A connection exactly at the TTL window end remains Strong_Correlation.",
+  "captureFile": "dns-ttl-boundary.pcap",
+  "expectedFile": "dns-ttl-boundary.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "ttl-boundary.example",
+      "ip": "1.2.3.8",
+      "evidenceSourceType": "DNS_A",
+      "confidenceClasses": [
+        "Strong_Correlation"
+      ]
+    }
+  ],
+  "findings": [
+    "rare-first-seen-domain"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "packetCount": 3,
+    "mappingIncludes": [
+      {
+        "domain": "ttl-boundary.example",
+        "ip": "1.2.3.8",
+        "observationWindowStart": 2000000,
+        "observationWindowEnd": 62000000
+      }
+    ],
+    "attributionCount": 2,
+    "attributionIncludes": [
+      {
+        "domain": "ttl-boundary.example",
+        "evidenceSourceType": "DNS_A",
+        "confidenceClass": "Strong_Correlation",
+        "ttlWindowValid": true,
+        "internalHost": "10.0.0.5"
+      }
+    ]
+  }
+}

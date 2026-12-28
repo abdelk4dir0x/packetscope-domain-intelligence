@@ -1,0 +1,38 @@
+{
+  "scenarioId": "detect-dot",
+  "category": "F5",
+  "description": "A connection to TCP port 853 raises the DoT indicator and dashboard warning.",
+  "captureFile": "detect-dot.pcap",
+  "expectedFile": "detect-dot.expected.json",
+  "config": {
+    "internalCIDR": [
+      "10.0.0.0/8"
+    ]
+  },
+  "domainMappings": [
+    {
+      "domain": "dot.example",
+      "ip": "1.2.7.6",
+      "evidenceSourceType": "TLS_SNI",
+      "confidenceClasses": [
+        "Direct_Observation"
+      ]
+    }
+  ],
+  "findings": [
+    "dot-likely",
+    "rare-first-seen-domain"
+  ],
+  "findingExcludes": [],
+  "parseErrors": [],
+  "parseErrorExcludes": [],
+  "expected": {
+    "app": {
+      "encryptedDns": {
+        "present": true,
+        "message": "Encrypted DNS likely, domain mapping may be incomplete.",
+        "indicatorCount": 1
+      }
+    }
+  }
+}
